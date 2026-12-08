@@ -80,6 +80,7 @@ async function createConnection (options) {
   const { authToken } = await authenticateForConnection(clientOptions.location)
   const client = new TradingViewClient({
     ...clientOptions,
+    server: clientOptions.server ?? "prodata",
     authToken,
     connectTimeoutMs: connectionTimeoutMs,
   })
